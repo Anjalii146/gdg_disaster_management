@@ -1,0 +1,13 @@
+node_modules/
+.env
+.venv
+venv/
+__pycache__/
+*.pt
+*.pth
+*.onnx
+*.weights
+models/
+dist/
+build/
+.DS_Store

@@ -1,0 +1,11 @@
+flask
+pymongo
+python-dotenv
+transformers>=4.36.0
+tensorflow
+tensorflow-hub
+earthengine-api
+gunicorn
+Flask-SocketIO
+eventlet
+APScheduler
