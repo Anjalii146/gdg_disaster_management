@@ -12,40 +12,33 @@ load_dotenv(dotenv_path=Path(__file__).resolve().parents[1] / ".env")
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Suppress all TensorFlow messages
 os.environ['CUDA_VISIBLE_DEVICES'] = '-1'  # Disable GPU usage completely
 
-# 2. Earth Engine Initialization (Simplified)
+# 2. Earth Engine Initialization (Mocked for testing)
 def initialize_earth_engine():
-    """Initialize Earth Engine with fallback to browser auth"""
-    try:
-        ee.Initialize()
-        print("✅ Earth Engine initialized successfully")
-        return True
-    except ee.EEException:
-        print("⚠️ Earth Engine not authenticated - running one-time setup...")
-        try:
-            # This will open browser for authentication
-            ee.Authenticate(auth_mode="notebook")
-            ee.Initialize()
-            print("✅ Earth Engine authenticated and initialized")
-            return True
-        except Exception as e:
-            print(f"❌ Failed to initialize Earth Engine: {str(e)}")
-            print("Please run this command manually in your terminal:")
-            print("  earthengine authenticate")
-            return False
+    """Mocked initialization for testing"""
+    print("✅ Earth Engine initialization skipped (Mock Mode)")
+    return True
 
 # 3. Initialize services
-if not initialize_earth_engine():
-    exit(1)
+# initialize_earth_engine() # Skipped for now
+print("✅ Services initialized (Mock Mode)")
 
-# MongoDB Connection
+# MongoDB Connection (Reduced strictness for testing)
 load_dotenv()
 try:
     client = MongoClient(os.getenv("ATLAS_URI"))
     db = client["disaster_db"]
-    print("✅ Connected to MongoDB")
+    # Check if URI is default/placeholder
+    if "dummyuser" in os.getenv("ATLAS_URI", "") or "<username>" in os.getenv("ATLAS_URI", ""):
+         print("⚠️ Using dummy MongoDB URI - database operations will likely fail")
+    else:
+        print("✅ MongoDB connection attempt initialized")
 except Exception as e:
-    print(f"❌ MongoDB connection failed: {e}")
-    exit(1)
+    print(f"⚠️ MongoDB connection setup failed: {e}")
+    class MockDB:
+        def __getattr__(self, name): return self
+        def insert_many(self, *args, **kwargs): print("MockDB: insert_many called"); return None
+    db = MockDB()
+    print("⚠️ Using Mock database for test mode")
 
 # 4. Simplified AI Model Loading
 def load_landcover_model():

@@ -84,17 +84,13 @@ Use these in the dashboard to test detection:
 
 Flood Images
 Region	Image URL
-India – Assam	https://eoimages.gsfc.nasa.gov/images/imagerecords/146000/146248/assam_amo_2020195_lrg.jpg
-India – Kerala	https://eoimages.gsfc.nasa.gov/images/imagerecords/103000/103249/kerala_oli_2018224_lrg.jpg
-Germany	https://eoimages.gsfc.nasa.gov/images/imagerecords/149000/149314/germanyflood_oli_2021197_lrg.jpg
-Serbia (Balkans)	https://eoimages.gsfc.nasa.gov/images/imagerecords/84000/84762/balkansflood_tmo_2014136_lrg.jpg
+Sample Flood 1	https://images.unsplash.com/photo-1547683905-f686c993aae5?q=80&w=800
+Sample Flood 2	https://images.unsplash.com/photo-1600350125870-fb811a76adef?q=80&w=800
 
-
-
-Fire Images (Optional)
+Fire Images
 Region	Image URL
-California	https://eoimages.gsfc.nasa.gov/images/imagerecords/147000/147888/californiafire_oli_2020250_lrg.jpg
-Australia	https://eoimages.gsfc.nasa.gov/images/imagerecords/146000/146323/australiafires_amo_2020020_lrg.jpg
+Sample Fire 1	https://images.unsplash.com/photo-1542350327-4a30381697aa?q=80&w=800
+Sample Fire 2	https://images.unsplash.com/photo-1602936725837-f495a6ec8972?q=80&w=800
 
 
 🌟 Highlights
